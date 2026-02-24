@@ -29,6 +29,15 @@ class WatchConnectivityService: NSObject, ObservableObject {
         decoder.dateDecodingStrategy = .iso8601
     }
 
+    // MARK: - Explicit Activation
+
+    func activate() {
+        if WCSession.isSupported() {
+            session.delegate = self
+            session.activate()
+        }
+    }
+
     // MARK: - Send Approval Request (Phone → Watch)
 
     func sendApprovalToWatch(_ request: ApprovalRequest) {

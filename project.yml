@@ -12,6 +12,9 @@ settings:
     SWIFT_VERSION: "5.9"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
+    # TestFlight: set your team ID here
+    # DEVELOPMENT_TEAM: "YOUR_TEAM_ID"
+    CODE_SIGN_STYLE: Automatic
 
 targets:
 
@@ -28,6 +31,10 @@ targets:
       - path: Shared
         excludes:
           - "**/.DS_Store"
+    entitlements:
+      path: Madrona/Madrona.entitlements
+      properties:
+        aps-environment: development
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.madrona.app.watchkitapp
@@ -41,6 +48,7 @@ targets:
         GENERATE_INFOPLIST_FILE: "YES"
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown"
         INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: "YES"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Madrona uses the microphone for voice responses to agent approval requests."
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
         PRODUCT_NAME: "$(TARGET_NAME)"
         SUPPORTS_MACCATALYST: "NO"
@@ -58,6 +66,10 @@ targets:
       - path: Shared
         excludes:
           - "**/.DS_Store"
+    entitlements:
+      path: MadronaPhone/Madrona.entitlements
+      properties:
+        aps-environment: development
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.madrona.app
@@ -67,6 +79,8 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationAllButUpsideDown"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Madrona uses the microphone for voice responses to agent approval requests."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Madrona uses speech recognition to transcribe your voice responses."
         SWIFT_EMIT_LOC_STRINGS: "YES"
         ENABLE_PREVIEWS: "YES"
         GENERATE_INFOPLIST_FILE: "YES"
