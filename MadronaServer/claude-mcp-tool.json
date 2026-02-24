@@ -1,0 +1,25 @@
+{
+  "name": "madrona_approve",
+  "description": "Request human approval via Madrona Watch/iPhone app. Use this before executing high-impact actions (deployments, emails, financial transactions, data access). Blocks until the user approves or denies on their Apple Watch or iPhone.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "Short name of the action requiring approval (e.g., 'Deploy v2.3.1', 'Send email to clients')"
+      },
+      "detail": {
+        "type": "string",
+        "description": "Detailed description of what will happen if approved"
+      },
+      "urgency": {
+        "type": "string",
+        "enum": ["Low", "Standard", "High", "Critical"],
+        "default": "Standard",
+        "description": "How urgent this approval is"
+      }
+    },
+    "required": ["action", "detail"]
+  },
+  "server_url": "http://localhost:3141/api/mcp/approve"
+}

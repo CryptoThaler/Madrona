@@ -13,9 +13,15 @@ struct HomeView: View {
                     // Agent header
                     agentHeader
 
-                    // Pending count badge
+                    // Pending count badge → taps into gesture carousel
                     if !vm.pendingRequests.isEmpty {
-                        pendingBanner
+                        NavigationLink {
+                            GestureApprovalView()
+                                .environmentObject(vm)
+                        } label: {
+                            pendingBanner
+                        }
+                        .buttonStyle(.plain)
                     }
 
                     // Pending approvals list

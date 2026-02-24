@@ -1,5 +1,8 @@
 import Foundation
 import SwiftUI
+#if os(watchOS)
+import WatchKit
+#endif
 
 // MARK: - Core HOTL Approval Model
 
@@ -88,6 +91,7 @@ enum Urgency: String, CaseIterable {
         }
     }
 
+    #if os(watchOS)
     var hapticType: WKHapticType {
         switch self {
         case .low:      return .click
@@ -96,6 +100,7 @@ enum Urgency: String, CaseIterable {
         case .critical: return .failure
         }
     }
+    #endif
 }
 
 enum ActionCategory: String, CaseIterable {
